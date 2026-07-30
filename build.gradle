@@ -1,0 +1,113 @@
+plugins {
+	// Loom 1.17's *remapping* variant. Required because we target Minecraft
+	// 1.21.1, whose mod ecosystem (including Cobblemon) is published in
+	// intermediary and must be remapped for a named dev environment.
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'org.jetbrains.kotlin.jvm' version "${kotlin_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = 'ImpactDev'
+		url = 'https://maven.impactdev.net/repository/development/'
+		content {
+			includeGroup 'com.cobblemon'
+		}
+	}
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_language_kotlin_version}"
+
+	// Cobblemon. Compiled and run against, never bundled - the server operator
+	// installs Cobblemon themselves (see README).
+	modImplementation "com.cobblemon:fabric:${project.cobblemon_version}"
+
+	// The matching engine is deliberately free of Minecraft and Cobblemon
+	// types, so its tests run in a plain JVM with no game harness.
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testImplementation "org.jetbrains.kotlin:kotlin-test-junit5:${project.kotlin_version}"
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	inputs.property 'minecraft_version', project.minecraft_version
+	inputs.property 'loader_version', project.loader_version
+	inputs.property 'cobblemon_version', project.cobblemon_version
+
+	filesMatching('fabric.mod.json') {
+		expand(
+			'version': project.version,
+			'minecraft_version': project.minecraft_version,
+			'loader_version': project.loader_version,
+			// fabric.mod.json wants a plain "1.7.3"-style bound, not "1.7.3+1.21.1".
+			'cobblemon_version': project.cobblemon_version.toString().split('\\+')[0]
+		)
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+kotlin {
+	compilerOptions {
+		jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+		// See gradle.properties: stay source- and stdlib-compatible with the
+		// Fabric Language Kotlin build Cobblemon bundles.
+		apiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion(project.kotlin_api_version)
+		languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion(project.kotlin_api_version)
+	}
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		events 'passed', 'skipped', 'failed'
+	}
+}
+
+jar {
+	def projectName = project.name
+	inputs.property 'projectName', projectName
+
+	from('LICENSE') {
+		rename { "${it}_${projectName}" }
+	}
+}
+
+publishing {
+	publications {
+		create('mavenJava', MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+
+	repositories {
+		// Add publishing targets here if you host your own Maven.
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "tradeexchange",
+	"version": "${version}",
+	"name": "Cobblemon Trade Exchange",
+	"description": "A want/have matching board for Cobblemon trading. List the Pokemon you are looking for and the ones you are offering; when two players line up, both are notified and handed straight to Cobblemon's own trade screen. Listings are tied to Pokemon you verifiably own, and ownership is re-checked before every trade. Server-side only.",
+	"authors": [
+		"Aymaan"
+	],
+	"license": "MPL-2.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"adapter": "kotlin",
+				"value": "com.tradeexchange.TradeExchange"
+			}
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"fabric-language-kotlin": ">=1.13.6",
+		"cobblemon": ">=${cobblemon_version}"
+	}
+}

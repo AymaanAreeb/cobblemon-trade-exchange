@@ -1,0 +1,14 @@
+# Normalise line endings so the repo is identical regardless of who clones it.
+* text=auto eol=lf
+
+# gradlew is a POSIX shell script: CRLF endings make it unrunnable on
+# Linux and macOS, so it must stay LF even when checked out on Windows.
+gradlew text eol=lf
+
+# Windows batch files need CRLF.
+*.bat text eol=crlf
+
+# Binaries git must not touch.
+*.jar binary
+*.png binary
+*.zip binary
