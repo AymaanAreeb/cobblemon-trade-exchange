@@ -3,10 +3,15 @@
 	"id": "tradeexchange",
 	"version": "${version}",
 	"name": "Cobblemon Trade Exchange",
-	"description": "A want/have matching board for Cobblemon trading. List the Pokemon you are looking for and the ones you are offering; when two players line up, both are notified and handed straight to Cobblemon's own trade screen. Listings are tied to Pokemon you verifiably own, and ownership is re-checked before every trade. Server-side only.",
+	"description": "A trading noticeboard for Cobblemon servers. Post the Pokemon you are looking for and the ones you are giving away; when two players want each other's Pokemon, both get a message and a button that opens Cobblemon's normal trade screen. You can only list Pokemon you actually own. Server-side only, so players joining your server install nothing.",
 	"authors": [
 		"Aymaan"
 	],
+	"contact": {
+		"homepage": "https://github.com/AymaanAreeb/cobblemon-trade-exchange",
+		"sources": "https://github.com/AymaanAreeb/cobblemon-trade-exchange",
+		"issues": "https://github.com/AymaanAreeb/cobblemon-trade-exchange/issues"
+	},
 	"license": "MPL-2.0",
 	"environment": "*",
 	"entrypoints": {
