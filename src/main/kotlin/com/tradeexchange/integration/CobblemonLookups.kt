@@ -47,6 +47,14 @@ object SpeciesIndex {
     /** Exact resolution after alias canonicalization, or `null`. */
     fun resolve(input: String): Species? = index()[SpeciesAliases.canonicalize(input)]
 
+    /**
+     * How many species are indexed. Surfaced in the admin report so an operator
+     * can tell at a glance whether the registry loaded - a zero here explains
+     * every "unknown species" complaint at once.
+     */
+    val indexedSpecies: Int
+        get() = index().size
+
     fun isKnown(normalizedKey: String): Boolean = index().containsKey(normalizedKey)
 
     /** Display name for a stored key, falling back to the key itself. */

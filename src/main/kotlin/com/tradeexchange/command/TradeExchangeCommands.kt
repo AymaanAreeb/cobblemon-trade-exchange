@@ -593,6 +593,7 @@ object TradeExchangeCommands {
         source.sendSystemMessage(Texts.muted("  pending matches:  ${summary.pendingMatches}"))
         source.sendSystemMessage(Texts.muted("  closed (retained): ${summary.closedListings}"))
         source.sendSystemMessage(Texts.muted("  rows tracked:     ${summary.totalTracked}"))
+        source.sendSystemMessage(Texts.muted("  species indexed:  ${SpeciesIndex.indexedSpecies}"))
         source.sendSystemMessage(Texts.muted("  species aliases:  ${SpeciesAliases.aliasCount}"))
 
         val leaders = service.ledger.leaderboard(limit = 5)
